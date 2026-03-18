@@ -1,29 +1,31 @@
 <h1>{{ $subject->name }}</h1>
 
-<h2>Actividades</h2>
+<a href="{{ route('activities.create', $subject->id) }}">
+    Add Activity
+</a>
 
-@foreach($activities as $activity)
-    <div>
-        <p>{{ $activity->type }} - {{ $activity->grade }}</p>
+<table border="1">
+    <tr>
+        <th>Type</th>
+        <th>Grade</th>
+        <th>Date</th>
+        <th>Actions</th>
+    </tr>
 
-        <form action="{{ route('activities.destroy', $activity->id) }}" method="POST">
-            @csrf
-            @method('DELETE')
-            <button>Eliminar</button>
-        </form>
-    </div>
-@endforeach
+    @foreach($subject->activities as $activity)
+    <tr>
+        <td>{{ $activity->type }}</td>
+        <td>{{ $activity->grade }}</td>
+        <td>{{ $activity->date }}</td>
+        <td>
+            <a href="{{ route('activities.edit', $activity->id) }}">Edit</a>
 
-<h3>Agregar actividad</h3>
-
-<form action="{{ route('activities.store') }}" method="POST">
-    @csrf
-    <input type="hidden" name="subject_id" value="{{ $subject->id }}">
-
-    <input type="text" name="type" placeholder="Tipo">
-    <input type="number" name="grade" placeholder="Calificación">
-    <input type="date" name="date">
-    <textarea name="comments"></textarea>
-
-    <button>Guardar</button>
-</form>
+            <form action="{{ route('activities.destroy', $activity->id) }}" method="POST">
+                @csrf
+                @method('DELETE')
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    @endforeach
+</table>

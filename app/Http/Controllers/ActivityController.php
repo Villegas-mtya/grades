@@ -3,67 +3,45 @@
 namespace App\Http\Controllers;
 
 use App\Models\Activity;
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class ActivityController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    // Mostrar formulario para crear actividad
+    public function create($subject)
     {
-        //
+        return view('activities.create', ['subject_id' => $subject]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Guardar actividad
     public function store(Request $request)
     {
         Activity::create($request->all());
-    return back();
+
+        return redirect('/subjects/' . $request->subject_id);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Activity $activity)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
+    // Mostrar formulario de edición
     public function edit(Activity $activity)
     {
-        //
+        return view('activities.edit', compact('activity'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    // Actualizar actividad
     public function update(Request $request, Activity $activity)
     {
         $activity->update($request->all());
-    return back();
+
+        return redirect('/subjects/' . $activity->subject_id);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    // Eliminar actividad
     public function destroy(Activity $activity)
     {
+        $subject_id = $activity->subject_id;
+
         $activity->delete();
-    return back();
+
+        return redirect('/subjects/' . $subject_id);
     }
 }

@@ -38,17 +38,17 @@ class SubjectController extends Controller
      * Display the specified resource.
      */
     public function show(Subject $subject)
-    {
-        $activities = $subject->activities;
-    return view('subjects.show', compact('subject', 'activities'));
-    }
+{
+    $subject->load('activities');
+    return view('subjects.show', compact('subject'));
+}
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(Subject $subject)
     {
-        //
+    return view('subjects.edit', compact('subject'));
     }
 
     /**
@@ -56,7 +56,8 @@ class SubjectController extends Controller
      */
     public function update(Request $request, Subject $subject)
     {
-        //
+        $subject->update($request->all());
+    return redirect()->route('subjects.index');
     }
 
     /**
@@ -64,6 +65,7 @@ class SubjectController extends Controller
      */
     public function destroy(Subject $subject)
     {
-        //
+        $subject->delete();
+    return redirect()->route('subjects.index');
     }
 }
